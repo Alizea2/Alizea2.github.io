@@ -46,25 +46,13 @@
       <span class="tag">NLP · Fake news detection</span>
       <h3>A simple model won, and the baseline matters</h3>
       <p>I classified 23,159 FakeNewsNet headlines as real or fake, comparing logistic regression and multinomial Naive Bayes on TF-IDF features (5,000 unigrams and bigrams) with an LSTM on padded word sequences, using a stratified 80/20 split.</p>
-      <p>Logistic regression was best at <b class="num">84.6%</b> accuracy. Naive Bayes was within half a point and cheaper to train. The LSTM had the highest precision but the lowest accuracy: 10-word headlines gave it little sequence to learn from.</p>
+      <p>Logistic regression was best at <b class="num">84.6%</b> accuracy (95% interval 83.5% to 85.6%). Naive Bayes was within half a point and cheaper to train. The LSTM had the highest precision but the lowest accuracy: 10-word headlines gave it little sequence to learn from.</p>
       <p><b>Looking back.</b> About 75% of headlines are real, so always answering "real" already scores around 75%. The F1 of 0.90 I reported was for the real class; recall on the fake class, or macro F1, is the more honest measure. I now put the majority-class baseline on every chart, as here.</p>
       <p class="code">Python · NLTK · scikit-learn · TensorFlow/Keras — <a href="https://github.com/Alizea2/Fake-News-Detection">Fake-News-Detection</a></p>
     </div>
     <figure>
-      <svg class="chart" viewBox="0 0 460 190" role="img" aria-label="Test accuracy: logistic regression 84.6 percent, Naive Bayes 84.1, LSTM 79.4. Majority-class baseline about 75 percent.">
-        <g transform="translate(150,14)">
-          <line class="grid" x1="0" y1="0" x2="0" y2="124"/><line class="grid" x1="70" y1="0" x2="70" y2="124"/><line class="grid" x1="140" y1="0" x2="140" y2="124"/><line class="grid" x1="210" y1="0" x2="210" y2="124"/><line class="grid" x1="280" y1="0" x2="280" y2="124"/>
-          <text x="0" y="142" text-anchor="middle">0%</text><text x="70" y="142" text-anchor="middle">25%</text><text x="140" y="142" text-anchor="middle">50%</text><text x="210" y="142" text-anchor="middle">75%</text><text x="280" y="142" text-anchor="middle">100%</text>
-          <text x="140" y="162" text-anchor="middle">test accuracy, 4,632 headlines</text>
-          <rect class="bar win" x="0" y="8" width="236.9" height="24"/><text class="val" x="243" y="25">84.6%</text>
-          <rect class="bar" x="0" y="48" width="235.5" height="24"/><text class="val" x="242" y="65">84.1%</text>
-          <rect class="bar" x="0" y="88" width="222.3" height="24"/><text class="val" x="229" y="105">79.4%</text>
-          <line class="ref" x1="210.5" y1="-6" x2="210.5" y2="124"/>
-        </g>
-        <text class="reftxt" x="356" y="10" text-anchor="end" style="font-size:10.5px">always "real" ≈ 75%</text>
-        <text class="lbl" x="142" y="40" text-anchor="end">Logistic regression</text>
-        <text class="lbl" x="142" y="80" text-anchor="end">Naive Bayes</text>
-        <text class="lbl" x="142" y="120" text-anchor="end">LSTM</text>
+      <svg class="chart" viewBox="0 0 470 200" role="img" aria-label="Test accuracy with 95% intervals: logistic regression 84.6 percent (83.5 to 85.6), Naive Bayes 84.1 (83.0 to 85.1), LSTM 79.4 (78.2 to 80.5). Majority-class baseline 75.2 percent.">
+        <g transform="translate(150,14)"><line class="grid" x1="0.0" y1="0" x2="0.0" y2="118"/><text x="0.0" y="142" text-anchor="middle">0%</text><line class="grid" x1="70.0" y1="0" x2="70.0" y2="118"/><text x="70.0" y="142" text-anchor="middle">25%</text><line class="grid" x1="140.0" y1="0" x2="140.0" y2="118"/><text x="140.0" y="142" text-anchor="middle">50%</text><line class="grid" x1="210.0" y1="0" x2="210.0" y2="118"/><text x="210.0" y="142" text-anchor="middle">75%</text><line class="grid" x1="280.0" y1="0" x2="280.0" y2="118"/><text x="280.0" y="142" text-anchor="middle">100%</text><text x="140.0" y="156" text-anchor="middle">test accuracy, 4,632 headlines · line = 95% interval</text><rect x="206.9" y="-6" width="7" height="130" style="fill:var(--mark-soft)"/><line class="ref" x1="210.5" y1="-6" x2="210.5" y2="124"/><rect class="bar win" x="0" y="8" width="236.9" height="26"/><line class="whisk" x1="233.8" y1="21" x2="239.7" y2="21"/><line class="whisk" x1="233.8" y1="15" x2="233.8" y2="27"/><line class="whisk" x1="239.7" y1="15" x2="239.7" y2="27"/><text class="val" x="246.7" y="25">84.6%</text><rect class="bar " x="0" y="46" width="235.5" height="26"/><line class="whisk" x1="232.4" y1="59" x2="238.3" y2="59"/><line class="whisk" x1="232.4" y1="53" x2="232.4" y2="65"/><line class="whisk" x1="238.3" y1="53" x2="238.3" y2="65"/><text class="val" x="245.3" y="63">84.1%</text><rect class="bar " x="0" y="84" width="222.3" height="26"/><line class="whisk" x1="219.0" y1="97" x2="225.4" y2="97"/><line class="whisk" x1="219.0" y1="91" x2="219.0" y2="103"/><line class="whisk" x1="225.4" y1="91" x2="225.4" y2="103"/><text class="val" x="232.4" y="101">79.4%</text></g><text class="reftxt" x="356" y="10" text-anchor="end" style="font-size:10.5px">always "real" ≈ 75%</text><text class="lbl" x="142" y="35" text-anchor="end">Logistic regression</text><text class="lbl" x="142" y="73" text-anchor="end">Naive Bayes</text><text class="lbl" x="142" y="111" text-anchor="end">LSTM</text>
       </svg>
       <figcaption>The amber line is a model that always predicts the majority class. The useful gain is the distance from that line, about 10 points.</figcaption>
     </figure>
