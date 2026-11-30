@@ -71,12 +71,12 @@
       <span class="tag">UrbanPulse · 2026</span>
       <h3 style="font-size:1.5rem;font-weight:700">Can machine learning estimate how a place affects wellbeing?</h3>
       <p>A phone app that listens to a place, looks at it and hears how a person sounds, then returns a wellbeing score with a confidence level and an explanation. Five models run fully on the device.</p>
-      <p>I benchmarked 19 models on four public datasets. The results changed the design: a language model proved unreliable as a scorer, so scoring became a fixed formula and the model only explains the result.</p>
+      <p>I benchmarked 19 models on four public datasets. The results changed the design: a language model proved unreliable at combining the signals, so a fixed formula now does the combining, and the model only rates single signals and explains the result.</p>
       <div class="cta" style="padding-top:6px"><a class="btn primary" href="research.html">Read the case study →</a><a class="btn" href="https://github.com/Alizea2/UrbanPulse_Final_Application_Version">Code ↗</a></div>
     </div>
-    <div class="scroll"><svg class="pipe chart feat" viewBox="0 0 760 252" role="img" aria-label="UrbanPulse pipeline. Ambient audio goes to EfficientAT for sound events. A photo goes to OpenCLIP for the scene. A voice note goes to two wav2vec2 models for transcript and speech emotion. The four signals go into a deterministic fusion formula that produces the wellbeing score and confidence. Qwen2.5-3B only writes the one-sentence explanation.">
+    <div class="scroll"><svg class="pipe chart feat" viewBox="0 0 900 252" role="img" aria-label="UrbanPulse pipeline. Ambient audio goes to EfficientAT for sound events, a photo to OpenCLIP for the scene, and a voice note to two wav2vec2 models for transcript and speech emotion. Qwen2.5-3B rates each of the four signals on its own against a written rubric. A fixed formula combines the four ratings into the wellbeing score. Qwen2.5-3B is then given that score and writes a one-sentence explanation.">
       <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="arrhead"/></marker></defs>
-      <text class="k" x="10" y="16">INPUT</text><text class="k" x="150" y="16">MODEL</text><text class="k" x="340" y="16">SIGNAL</text><text class="k" x="500" y="16">FUSION</text><text class="k" x="640" y="16">OUTPUT</text>
+      <text class="k" x="10" y="16">INPUT</text><text class="k" x="150" y="16">MODEL</text><text class="k" x="340" y="16">SIGNAL</text><text class="k" x="498" y="16">RATING</text><text class="k" x="640" y="16">FUSION</text><text class="k" x="780" y="16">OUTPUT</text>
       <rect class="box" x="10" y="32" width="112" height="40" rx="5"/><text x="66" y="56" text-anchor="middle">Ambient audio</text>
       <rect class="box" x="10" y="96" width="112" height="40" rx="5"/><text x="66" y="120" text-anchor="middle">Photo</text>
       <rect class="box" x="10" y="160" width="112" height="72" rx="5"/><text x="66" y="200" text-anchor="middle">Voice note</text>
@@ -85,13 +85,14 @@
       <rect class="box model" x="150" y="160" width="160" height="32" rx="5"/><text x="230" y="180" text-anchor="middle">wav2vec2 (speech to text)</text>
       <rect class="box model" x="150" y="200" width="160" height="32" rx="5"/><text x="230" y="220" text-anchor="middle">wav2vec2 (emotion)</text>
       <rect class="box" x="340" y="32" width="128" height="40" rx="5"/><text x="404" y="56" text-anchor="middle">Sound events</text>
-      <rect class="box" x="340" y="96" width="128" height="40" rx="5"/><text x="404" y="120" text-anchor="middle">Scene label</text>
+      <rect class="box" x="340" y="96" width="128" height="40" rx="5"/><text x="404" y="120" text-anchor="middle">Scene + confidence</text>
       <rect class="box" x="340" y="160" width="128" height="32" rx="5"/><text x="404" y="180" text-anchor="middle">Transcript</text>
       <rect class="box" x="340" y="200" width="128" height="32" rx="5"/><text x="404" y="220" text-anchor="middle">Emotion</text>
-      <rect class="box fuse" x="498" y="84" width="114" height="64" rx="5"/><text class="onacc" x="555" y="111" text-anchor="middle">Deterministic</text><text class="onacc" x="555" y="128" text-anchor="middle">formula</text>
-      <rect class="box llm" x="498" y="182" width="114" height="50" rx="5"/><text x="555" y="203" text-anchor="middle">Qwen2.5-3B</text><text x="555" y="220" text-anchor="middle" class="k">EXPLAINS ONLY</text>
-      <rect class="box" x="640" y="84" width="112" height="64" rx="5"/><text x="696" y="111" text-anchor="middle">Score 0 to 1</text><text x="696" y="128" text-anchor="middle">+ confidence</text>
-      <rect class="box" x="640" y="182" width="112" height="50" rx="5"/><text x="696" y="211" text-anchor="middle">Explanation</text>
+      <rect class="box llm" x="498" y="84" width="114" height="64" rx="5"/><text x="555" y="108" text-anchor="middle">Qwen2.5-3B</text><text x="555" y="126" text-anchor="middle" class="k">RATES EACH</text><text x="555" y="139" text-anchor="middle" class="k">SIGNAL 0–1</text>
+      <rect class="box fuse" x="640" y="84" width="112" height="64" rx="5"/><text class="onacc" x="696" y="111" text-anchor="middle">Fixed</text><text class="onacc" x="696" y="128" text-anchor="middle">formula</text>
+      <rect class="box" x="780" y="84" width="112" height="64" rx="5"/><text x="836" y="120" text-anchor="middle">Score 0 to 1</text>
+      <rect class="box llm" x="640" y="182" width="112" height="50" rx="5"/><text x="696" y="203" text-anchor="middle">Qwen2.5-3B</text><text x="696" y="220" text-anchor="middle" class="k">EXPLAINS SCORE</text>
+      <rect class="box" x="780" y="182" width="112" height="50" rx="5"/><text x="836" y="211" text-anchor="middle">Explanation</text>
       <path class="arr" d="M122 52 H148" marker-end="url(#ah)"/>
       <path class="arr" d="M122 116 H148" marker-end="url(#ah)"/>
       <path class="arr" d="M122 186 H136 V176 H148" marker-end="url(#ah)"/>
@@ -100,13 +101,14 @@
       <path class="arr" d="M310 116 H338" marker-end="url(#ah)"/>
       <path class="arr" d="M310 176 H338" marker-end="url(#ah)"/>
       <path class="arr" d="M310 216 H338" marker-end="url(#ah)"/>
-      <path class="arr" d="M468 52 H482 V110 H496" marker-end="url(#ah)"/>
+      <path class="arr" d="M468 52 H482 V104 H496" marker-end="url(#ah)"/>
       <path class="arr" d="M468 116 H496" marker-end="url(#ah)"/>
-      <path class="arr" d="M468 176 H482 V122 H496" marker-end="url(#ah)"/>
-      <path class="arr" d="M468 216 H482 V130 H496" marker-end="url(#ah)"/>
+      <path class="arr" d="M468 176 H482 V124 H496" marker-end="url(#ah)"/>
+      <path class="arr" d="M468 216 H486 V132 H496" marker-end="url(#ah)"/>
       <path class="arr" d="M612 116 H638" marker-end="url(#ah)"/>
-      <path class="arr" d="M555 148 V180" marker-end="url(#ah)"/>
-      <path class="arr" d="M612 207 H638" marker-end="url(#ah)"/>
+      <path class="arr" d="M752 116 H778" marker-end="url(#ah)"/>
+      <path class="arr" d="M836 148 V164 H696 V180" marker-end="url(#ah)"/>
+      <path class="arr" d="M752 207 H778" marker-end="url(#ah)"/>
     </svg></div>
   </div>
   <ul class="shots" aria-label="UrbanPulse app screens">

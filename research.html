@@ -54,9 +54,9 @@
 </ul>
   <figure>
     <div class="scroll">
-    <svg class="pipe chart" viewBox="0 0 760 252" role="img" aria-label="UrbanPulse pipeline. Ambient audio goes to EfficientAT for sound events. A photo goes to OpenCLIP for the scene. A voice note goes to two wav2vec2 models for transcript and speech emotion. The four signals go into a deterministic fusion formula that produces the wellbeing score and confidence. Qwen2.5-3B only writes the one-sentence explanation.">
+    <svg class="pipe chart" viewBox="0 0 900 252" role="img" aria-label="UrbanPulse pipeline. Ambient audio goes to EfficientAT for sound events, a photo to OpenCLIP for the scene, and a voice note to two wav2vec2 models for transcript and speech emotion. Qwen2.5-3B rates each of the four signals on its own against a written rubric. A fixed formula combines the four ratings into the wellbeing score. Qwen2.5-3B is then given that score and writes a one-sentence explanation.">
       <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="arrhead"/></marker></defs>
-      <text class="k" x="10" y="16">INPUT</text><text class="k" x="150" y="16">MODEL</text><text class="k" x="340" y="16">SIGNAL</text><text class="k" x="500" y="16">FUSION</text><text class="k" x="640" y="16">OUTPUT</text>
+      <text class="k" x="10" y="16">INPUT</text><text class="k" x="150" y="16">MODEL</text><text class="k" x="340" y="16">SIGNAL</text><text class="k" x="498" y="16">RATING</text><text class="k" x="640" y="16">FUSION</text><text class="k" x="780" y="16">OUTPUT</text>
       <rect class="box" x="10" y="32" width="112" height="40" rx="5"/><text x="66" y="56" text-anchor="middle">Ambient audio</text>
       <rect class="box" x="10" y="96" width="112" height="40" rx="5"/><text x="66" y="120" text-anchor="middle">Photo</text>
       <rect class="box" x="10" y="160" width="112" height="72" rx="5"/><text x="66" y="200" text-anchor="middle">Voice note</text>
@@ -65,13 +65,14 @@
       <rect class="box model" x="150" y="160" width="160" height="32" rx="5"/><text x="230" y="180" text-anchor="middle">wav2vec2 (speech to text)</text>
       <rect class="box model" x="150" y="200" width="160" height="32" rx="5"/><text x="230" y="220" text-anchor="middle">wav2vec2 (emotion)</text>
       <rect class="box" x="340" y="32" width="128" height="40" rx="5"/><text x="404" y="56" text-anchor="middle">Sound events</text>
-      <rect class="box" x="340" y="96" width="128" height="40" rx="5"/><text x="404" y="120" text-anchor="middle">Scene label</text>
+      <rect class="box" x="340" y="96" width="128" height="40" rx="5"/><text x="404" y="120" text-anchor="middle">Scene + confidence</text>
       <rect class="box" x="340" y="160" width="128" height="32" rx="5"/><text x="404" y="180" text-anchor="middle">Transcript</text>
       <rect class="box" x="340" y="200" width="128" height="32" rx="5"/><text x="404" y="220" text-anchor="middle">Emotion</text>
-      <rect class="box fuse" x="498" y="84" width="114" height="64" rx="5"/><text class="onacc" x="555" y="111" text-anchor="middle">Deterministic</text><text class="onacc" x="555" y="128" text-anchor="middle">formula</text>
-      <rect class="box llm" x="498" y="182" width="114" height="50" rx="5"/><text x="555" y="203" text-anchor="middle">Qwen2.5-3B</text><text x="555" y="220" text-anchor="middle" class="k">EXPLAINS ONLY</text>
-      <rect class="box" x="640" y="84" width="112" height="64" rx="5"/><text x="696" y="111" text-anchor="middle">Score 0 to 1</text><text x="696" y="128" text-anchor="middle">+ confidence</text>
-      <rect class="box" x="640" y="182" width="112" height="50" rx="5"/><text x="696" y="211" text-anchor="middle">Explanation</text>
+      <rect class="box llm" x="498" y="84" width="114" height="64" rx="5"/><text x="555" y="108" text-anchor="middle">Qwen2.5-3B</text><text x="555" y="126" text-anchor="middle" class="k">RATES EACH</text><text x="555" y="139" text-anchor="middle" class="k">SIGNAL 0–1</text>
+      <rect class="box fuse" x="640" y="84" width="112" height="64" rx="5"/><text class="onacc" x="696" y="111" text-anchor="middle">Fixed</text><text class="onacc" x="696" y="128" text-anchor="middle">formula</text>
+      <rect class="box" x="780" y="84" width="112" height="64" rx="5"/><text x="836" y="120" text-anchor="middle">Score 0 to 1</text>
+      <rect class="box llm" x="640" y="182" width="112" height="50" rx="5"/><text x="696" y="203" text-anchor="middle">Qwen2.5-3B</text><text x="696" y="220" text-anchor="middle" class="k">EXPLAINS SCORE</text>
+      <rect class="box" x="780" y="182" width="112" height="50" rx="5"/><text x="836" y="211" text-anchor="middle">Explanation</text>
       <path class="arr" d="M122 52 H148" marker-end="url(#ah)"/>
       <path class="arr" d="M122 116 H148" marker-end="url(#ah)"/>
       <path class="arr" d="M122 186 H136 V176 H148" marker-end="url(#ah)"/>
@@ -80,16 +81,17 @@
       <path class="arr" d="M310 116 H338" marker-end="url(#ah)"/>
       <path class="arr" d="M310 176 H338" marker-end="url(#ah)"/>
       <path class="arr" d="M310 216 H338" marker-end="url(#ah)"/>
-      <path class="arr" d="M468 52 H482 V110 H496" marker-end="url(#ah)"/>
+      <path class="arr" d="M468 52 H482 V104 H496" marker-end="url(#ah)"/>
       <path class="arr" d="M468 116 H496" marker-end="url(#ah)"/>
-      <path class="arr" d="M468 176 H482 V122 H496" marker-end="url(#ah)"/>
-      <path class="arr" d="M468 216 H482 V130 H496" marker-end="url(#ah)"/>
+      <path class="arr" d="M468 176 H482 V124 H496" marker-end="url(#ah)"/>
+      <path class="arr" d="M468 216 H486 V132 H496" marker-end="url(#ah)"/>
       <path class="arr" d="M612 116 H638" marker-end="url(#ah)"/>
-      <path class="arr" d="M555 148 V180" marker-end="url(#ah)"/>
-      <path class="arr" d="M612 207 H638" marker-end="url(#ah)"/>
+      <path class="arr" d="M752 116 H778" marker-end="url(#ah)"/>
+      <path class="arr" d="M836 148 V164 H696 V180" marker-end="url(#ah)"/>
+      <path class="arr" d="M752 207 H778" marker-end="url(#ah)"/>
     </svg>
     </div>
-    <figcaption>The deployed pipeline. Five models survived a benchmark of 19 candidates on SONYC-UST, Places365, LibriSpeech and RAVDESS. Sound and emotion form the core of the score; scene and transcript apply bounded modifiers. The language model only explains a score it is given (Finding 2).</figcaption>
+    <figcaption>The deployed pipeline. Five models survived a benchmark of 19 candidates on SONYC-UST, Places365, LibriSpeech and RAVDESS. Qwen2.5-3B rates each signal on its own against a written rubric; a fixed formula combines the ratings, with sound and emotion as the core and scene and transcript as bounded modifiers. The model then explains the score it is given, so the explanation cannot disagree with the number (Finding 2).</figcaption>
   </figure>
 
   <div class="finding">
@@ -114,7 +116,7 @@
       <h3>A language model was not a reliable judge</h3>
       <p>My first design asked a local LLM to combine the four signals into one score. I wrote a 115-case evaluation set with an expected score range for each case and tested four small models.</p>
       <p>The best one, Qwen2.5-3B, landed in range only <b class="num">56.5%</b> of the time (95% interval 47% to 65%), so even at best about one case in three would be out of range, and its accuracy per emotion ranged from <b class="num">0.83</b> (Anxious) to <b class="num">0.26</b> (Content). A score that depends this much on which emotion was detected is not one I could defend.</p>
-      <p><b>Decision.</b> I replaced LLM scoring with a fixed formula whose weights can be inspected and tested, and kept the LLM for the task it did well: explaining the result in one sentence.</p>
+      <p><b>Decision.</b> I took fusion away from the LLM and gave it to a fixed formula whose weights can be inspected and tested. The LLM now does two narrow jobs: it rates one signal at a time against a written rubric, at temperature 0, and it writes a one-sentence explanation of the final score it is given. Try the formula below.</p>
     </div>
     <figure>
       <svg class="chart" viewBox="0 0 460 210" role="img" aria-label="Share of 115 cases in the expected range, with 95% intervals: Qwen2.5-3B 56.5 percent (47 to 65), Gemma2-2B 43.5 (35 to 53), Phi-3-mini 39.1 (31 to 48), Llama3.2-3B 24.3 (17 to 33).">
@@ -124,13 +126,119 @@
     </figure>
   </div>
 
-  <div class="finding">
+  
+  <section class="lab" id="playground" aria-labelledby="pg-title">
+    <div class="lab-head">
+      <span class="tag">Try it · the real fusion formula</span>
+      <h3 id="pg-title">Move the signals and watch the score</h3>
+      <p>In the app, Qwen2.5-3B rates each signal on its own, from 0 to 1, against a written rubric. This playground lets you set those four ratings yourself. The score is then computed exactly as <a href="https://github.com/Alizea2/UrbanPulse_Final_Application_Version/blob/main/models/wellbeing_scorer.py">combine_scores()</a> does in the deployed code.</p>
+    </div>
+    <div class="lab-body">
+      <div class="lab-controls">
+        <div class="presets" role="group" aria-label="Example places">
+          <button type="button" id="pg-p1" data-p="street">Busy street, stressed</button>
+          <button type="button" id="pg-p2" data-p="park">Park with birdsong, calm</button>
+          <button type="button" id="pg-p3" data-p="market">Bazaar, content</button>
+          <button type="button" id="pg-p4" data-p="clash">Kind words, stressed voice</button>
+        </div>
+        <div class="ctl">
+          <label for="pg-sound">Sound <span class="hint">core · 50%</span></label>
+          <input type="range" id="pg-sound" min="0" max="1" step="0.01" value="0.3">
+          <div class="readout"><b id="pg-sound-v">0.30</b><span id="pg-sound-b"></span></div>
+        </div>
+        <div class="ctl">
+          <label for="pg-emotion">Emotion in the voice <span class="hint">core · 50%</span></label>
+          <input type="range" id="pg-emotion" min="0" max="1" step="0.01" value="0.1">
+          <div class="readout"><b id="pg-emotion-v">0.10</b><span id="pg-emotion-b"></span></div>
+        </div>
+        <div class="ctl">
+          <label for="pg-transcript">Words in the voice note <span class="hint">modifier · up to ±0.10</span></label>
+          <input type="range" id="pg-transcript" min="0" max="1" step="0.01" value="0.15">
+          <div class="readout"><b id="pg-transcript-v">0.15</b><span id="pg-transcript-b"></span></div>
+          <label class="check"><input type="checkbox" id="pg-transcript-on" checked> Voice note recorded</label>
+        </div>
+        <div class="ctl">
+          <label for="pg-scene">Scene in the photo <span class="hint">modifier · up to ±0.10 × confidence</span></label>
+          <input type="range" id="pg-scene" min="0" max="1" step="0.01" value="0.3">
+          <div class="readout"><b id="pg-scene-v">0.30</b><span id="pg-scene-b"></span></div>
+          <label for="pg-conf" class="sub">Scene classifier confidence</label>
+          <input type="range" id="pg-conf" min="0" max="1" step="0.01" value="0.89">
+          <div class="readout"><b id="pg-conf-v">0.89</b><span>low confidence shrinks the scene's effect</span></div>
+          <label class="check"><input type="checkbox" id="pg-scene-on" checked> Photo taken</label>
+        </div>
+      </div>
+      <div class="lab-out" aria-live="polite">
+        <div class="score-row">
+          <div><div class="eyebrow">Wellbeing score</div><div class="big num" id="pg-score">0.09</div></div>
+          <div class="band" id="pg-band">Highly distressing</div>
+        </div>
+        <div class="gauge" aria-hidden="true"><div class="gauge-track"></div><div class="gauge-mark" id="pg-mark"></div><div class="gauge-scale"><span>0 distressing</span><span>0.5</span><span>1 restorative</span></div></div>
+        <table class="calc num">
+          <tbody>
+            <tr><td>Core: 0.5 × sound + 0.5 × emotion</td><td class="r" id="pg-core">0.200</td></tr>
+            <tr><td>Words: (rating − 0.5) × 0.2</td><td class="r" id="pg-tm">−0.070</td></tr>
+            <tr><td>Scene: (rating − 0.5) × 0.2 × confidence</td><td class="r" id="pg-sm">−0.036</td></tr>
+            <tr class="total"><td>Clamped to 0–1, rounded to 2 places</td><td class="r" id="pg-final">0.09</td></tr>
+          </tbody>
+        </table>
+        <p class="lab-note">Sound and emotion always decide most of the score. The words and the scene can each move it by at most 0.10, so one misread signal cannot swing the result. Try "Kind words, stressed voice": positive words lift the score, but the stressed tone keeps it below the middle of the scale.</p>
+      </div>
+    </div>
+  </section>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var P={street:[0.30,0.10,0.15,0.30,0.89,true,true],park:[0.90,0.90,0.80,0.90,0.75,true,true],market:[0.50,0.85,0.60,0.50,0.60,true,true],clash:[0.50,0.10,0.90,0.70,0.80,true,true]};
+  var bands=[[0.2,"highly distressing"],[0.4,"moderately distressing"],[0.6,"mixed or neutral"],[0.8,"moderately restorative"],[1.01,"highly restorative"]];
+  function band(v){for(var i=0;i<bands.length;i++){if(v<bands[i][0])return bands[i][1];}return bands[4][1];}
+  // Same result as Python's round(x, 2): rounds the exact binary value, and exact ties go to the even digit.
+  function pyRound2(x){
+    var exact=x.toFixed(20);
+    if(/^\d+\.\d\d50*$/.test(exact)){var f=Math.floor(x*100);return (f%2===0?f:f+1)/100;}
+    return Number(x.toFixed(2));
+  }
+  function sign(x){return (x<0?"−":"+")+Math.abs(x).toFixed(3);}
+  function upd(){
+    var s=+$("pg-sound").value,e=+$("pg-emotion").value,t=+$("pg-transcript").value,sc=+$("pg-scene").value,c=+$("pg-conf").value;
+    var tOn=$("pg-transcript-on").checked,sOn=$("pg-scene-on").checked;
+    ["sound","emotion","transcript","scene"].forEach(function(k){var v=+$("pg-"+k).value;$("pg-"+k+"-v").textContent=v.toFixed(2);$("pg-"+k+"-b").textContent=band(v);});
+    $("pg-conf-v").textContent=c.toFixed(2);
+    $("pg-transcript").disabled=!tOn;$("pg-scene").disabled=!sOn;$("pg-conf").disabled=!sOn;
+    var core=0.5*s+0.5*e;
+    var tm=tOn?(t-0.5)*2*0.10:0;
+    var sm=sOn?(sc-0.5)*2*0.10*Math.min(1,Math.max(0,c)):0;
+    var f=pyRound2(Math.min(1,Math.max(0,core+tm+sm)));
+    $("pg-core").textContent=core.toFixed(3);
+    $("pg-tm").textContent=tOn?sign(tm):"not used";
+    $("pg-sm").textContent=sOn?sign(sm):"not used";
+    $("pg-final").textContent=f.toFixed(2);
+    $("pg-score").textContent=f.toFixed(2);
+    var b=band(f);$("pg-band").textContent=b.charAt(0).toUpperCase()+b.slice(1);
+    $("pg-band").setAttribute("data-tone",f<0.4?"low":(f<0.6?"mid":"high"));
+    $("pg-mark").style.left=(f*100)+"%";
+  }
+  document.querySelectorAll("#playground input").forEach(function(i){i.addEventListener("input",upd);i.addEventListener("change",upd);});
+  document.querySelectorAll("#playground .presets button").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var v=P[btn.getAttribute("data-p")];
+      $("pg-sound").value=v[0];$("pg-emotion").value=v[1];$("pg-transcript").value=v[2];$("pg-scene").value=v[3];$("pg-conf").value=v[4];
+      $("pg-transcript-on").checked=v[5];$("pg-scene-on").checked=v[6];
+      document.querySelectorAll("#playground .presets button").forEach(function(x){x.setAttribute("aria-pressed",String(x===btn));});
+      upd();
+    });
+  });
+  $("pg-p1").setAttribute("aria-pressed","true");
+  upd();
+})();
+</script>
+
+<div class="finding">
     <div class="prose">
       <span class="tag">Finding 3</span>
       <h3>A bigger model did not help, and the winner's lead is uncertain</h3>
       <p>For scene recognition on 420 Places365 images, a much larger CLIP backbone gained only <b class="num">0.7 points</b>. OpenCLIP, the same size as the original CLIP but trained on different data (LAION-2B), led by <b class="num">3.8 points</b> at the same inference cost.</p>
       <p><b>Is that lead real?</b> The test set is 21 scene types with 20 images each, and accuracy varies a lot between scene types. Resampling whole scene types, the 95% interval for the gain runs from <b class="num">−1.4 to +9.3 points</b>, and a sign-flip permutation test gives p = 0.23. OpenCLIP was better on 8 scene types, worse on 6 and tied on 7.</p>
-      <p>So I deployed OpenCLIP as the best estimate at no extra cost, but 420 images cannot show it is truly better. Showing that reliably would need several times more images per scene type.</p>
+      <p>So I deployed OpenCLIP as the best estimate at no extra cost, but 420 images cannot show it is truly better. Because the uncertainty comes from differences between scene types, the fix is more scene types, not more images of the same ones: roughly 94 types, about 1,900 images, for an 80% chance of detecting a gain this size. Try it in the explorer below.</p>
     </div>
     <figure>
       <svg class="chart" viewBox="0 0 470 210" role="img" aria-label="Top-1 scene accuracy on 420 Places365 images with 95% intervals: CLIP ViT-B/32 63.3 percent, CLIP ViT-L/14 64.0, OpenCLIP ViT-B/32 67.1, SigLIP-B/16 66.9. All four intervals overlap.">
@@ -140,7 +248,90 @@
     </figure>
   </div>
 
-  <div class="finding">
+  
+  <section class="lab" id="explorer" aria-labelledby="ex-title">
+    <div class="lab-head">
+      <span class="tag">Try it · how much data would settle Finding 3?</span>
+      <h3 id="ex-title">Sample-size explorer</h3>
+      <p>OpenCLIP's 3.8-point lead is uncertain because accuracy differs so much from one scene type to the next. Each dot below is one of the 21 scene types: how many more of its 20 images OpenCLIP got right than CLIP ViT-B/32. Add more scene types and watch the 95% interval narrow.</p>
+    </div>
+    <div class="lab-body">
+      <div class="lab-controls">
+        <figure>
+          <svg class="chart" id="ex-strip" viewBox="0 0 440 120" role="img" aria-label="Per-scene difference in accuracy, OpenCLIP minus CLIP ViT-B/32, for 21 scene types. Values range from minus 15 to plus 25 points; 8 scene types better, 6 worse, 7 tied."></svg>
+          <figcaption>Gain per scene type, in accuracy points (20 images each). Mean +3.8, standard deviation 13.1. Hover or tap a dot for the scene.</figcaption>
+        </figure>
+        <div class="ctl">
+          <label for="ex-n">Number of scene types tested <span class="hint">20 images each</span></label>
+          <input type="range" id="ex-n" min="21" max="200" step="1" value="21">
+          <div class="readout"><b id="ex-n-v">21</b><span id="ex-img">420 images</span></div>
+        </div>
+        <div class="presets" role="group" aria-label="Jump to">
+          <button type="button" id="ex-j1" data-n="21" aria-pressed="true">Today: 21</button>
+          <button type="button" id="ex-j2" data-n="46">Interval clears 0: 46</button>
+          <button type="button" id="ex-j3" data-n="94">80% power: 94</button>
+        </div>
+      </div>
+      <div class="lab-out" aria-live="polite">
+        <div class="score-row">
+          <div><div class="eyebrow">95% interval for OpenCLIP's gain</div><div class="big num" id="ex-ci">−1.8 to +9.4</div></div>
+          <div class="band" id="ex-status" data-tone="low">Not significant</div>
+        </div>
+        <svg class="chart" id="ex-ci-chart" viewBox="0 0 440 70" role="img" aria-label="Confidence interval for the gain on an axis from minus 5 to plus 12 points."></svg>
+        <table class="calc num">
+          <tbody>
+            <tr><td>Standard error of the mean gain</td><td class="r" id="ex-se">2.86 pts</td></tr>
+            <tr><td>Chance of detecting a true 3.8-point gain (power)</td><td class="r" id="ex-pow">22%</td></tr>
+            <tr class="total"><td>Images needed for 80% power</td><td class="r">≈ 1,880</td></tr>
+          </tbody>
+        </table>
+        <p class="lab-note">Assumes the true gain and the scene-to-scene spread stay as measured, and uses a normal approximation, so at 21 scene types it gives −1.8 to +9.4 rather than the bootstrap's −1.4 to +9.3. Scoring both models on the same images, image by image (a paired McNemar test), would use the data more efficiently; that needs per-image predictions, which this run did not save.</p>
+      </div>
+    </div>
+  </section>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var NS="http://www.w3.org/2000/svg";
+  var scenes=[["beach or waterfront",19,19],["busy street",10,14],["café or restaurant",17,17],["construction site",10,14],["forest or wooded area",17,15],["garden",14,11],["highway or motorway",13,13],["home interior",19,18],["market or bazaar",14,14],["park",7,11],["parking lot",11,11],["playground",20,18],["quiet alley",14,19],["residential street",12,16],["school or university campus",15,12],["shopping mall",15,15],["traffic intersection",5,7],["train station or airport",11,9],["industrial area",5,5],["office",15,16],["inside a building",3,8]];
+  var d=scenes.map(function(s){return (s[2]-s[1])/20*100;});
+  var mean=d.reduce(function(a,b){return a+b;},0)/d.length;
+  var sd=Math.sqrt(d.reduce(function(a,b){return a+(b-mean)*(b-mean);},0)/(d.length-1));
+  function el(tag,attrs,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
+  function Phi(z){var t=1/(1+0.2316419*Math.abs(z)),y=0.3989423*Math.exp(-z*z/2)*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-y:y;}
+  // strip plot: x from -30 to +30
+  (function(){
+    var svg=$("ex-strip"),x0=20,w=400,X=function(v){return x0+(v+30)/60*w;};
+    [-30,-15,0,15,30].forEach(function(t){svg.appendChild(el("line",{class:"grid",x1:X(t),y1:8,x2:X(t),y2:84}));svg.appendChild(el("text",{x:X(t),y:100,"text-anchor":"middle"},(t>0?"+":t<0?"−":"")+Math.abs(t)));});
+    svg.appendChild(el("text",{x:X(0),y:116,"text-anchor":"middle"},"OpenCLIP − CLIP B/32, accuracy points"));
+    var counts={};
+    d.forEach(function(v,i){var k=v.toFixed(1);counts[k]=(counts[k]||0)+1;var cy=76-(counts[k]-1)*10;var c=el("circle",{class:"dot"+(v>0?" win":v<0?" bad":""),cx:X(v),cy:cy,r:4.5,tabindex:0});c.appendChild(el("title",{},scenes[i][0]+": "+(v>0?"+":"")+v+" points"));svg.appendChild(c);});
+    svg.appendChild(el("line",{class:"ref",x1:X(mean),y1:4,x2:X(mean),y2:84}));
+    svg.appendChild(el("text",{class:"reftxt",x:X(mean)+4,y:12},"mean +"+mean.toFixed(1)));
+  })();
+  function fmt(v){return (v<0?"−":"+")+Math.abs(v).toFixed(1);}
+  function upd(){
+    var n=+$("ex-n").value,se=sd/Math.sqrt(n),lo=mean-1.96*se,hi=mean+1.96*se,pow=Phi(mean/se-1.96);
+    $("ex-n-v").textContent=n;$("ex-img").textContent=(n*20).toLocaleString("en-US")+" images";
+    $("ex-ci").textContent=fmt(lo)+" to "+fmt(hi);
+    $("ex-se").textContent=se.toFixed(2)+" pts";
+    $("ex-pow").textContent=Math.round(pow*100)+"%";
+    var sig=lo>0;$("ex-status").textContent=sig?"Excludes zero":"Not significant";$("ex-status").setAttribute("data-tone",sig?"high":"low");
+    var svg=$("ex-ci-chart");while(svg.firstChild)svg.removeChild(svg.firstChild);
+    var x0=20,w=400,X=function(v){return x0+(v+5)/17*w;};
+    [-5,0,5,10].forEach(function(t){svg.appendChild(el("line",{class:"grid",x1:X(t),y1:6,x2:X(t),y2:44}));svg.appendChild(el("text",{x:X(t),y:62,"text-anchor":"middle"},(t>0?"+":t<0?"−":"")+Math.abs(t)));});
+    svg.appendChild(el("line",{class:"ref",x1:X(0),y1:2,x2:X(0),y2:48}));
+    svg.appendChild(el("rect",{class:"bar "+(sig?"win":"bad"),x:X(Math.max(-5,lo)),y:18,width:X(Math.min(12,hi))-X(Math.max(-5,lo)),height:12,rx:6}));
+    svg.appendChild(el("circle",{class:"dot",cx:X(mean),cy:24,r:6,style:"fill:var(--fg)"}));
+    document.querySelectorAll("#explorer .presets button").forEach(function(b){b.setAttribute("aria-pressed",String(+b.getAttribute("data-n")===n));});
+  }
+  $("ex-n").addEventListener("input",upd);
+  document.querySelectorAll("#explorer .presets button").forEach(function(b){b.addEventListener("click",function(){$("ex-n").value=b.getAttribute("data-n");upd();});});
+  upd();
+})();
+</script>
+
+<div class="finding">
     <div class="prose">
       <span class="tag">Evaluation · user study, n = 11</span>
       <table>
