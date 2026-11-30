@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alizea Arif</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfolio of Alizea Bakhtawar Arif: machine learning and data science projects, UrbanPulse research, and 18 public projects.">
+<meta property="og:title" content="Alizea Arif">
+<meta property="og:description" content="Portfolio of Alizea Bakhtawar Arif: machine learning and data science projects, UrbanPulse research, and 18 public projects.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151B27'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3EAA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i>AA</i>Alizea Arif</a>
+    <nav class="menu" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="research.html">Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="stocktrail.html">StockTrail</a>
+      <a href="about.html">About</a>
+      <a class="ext" href="https://github.com/Alizea2?tab=repositories">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="hero">
+  <div class="eyebrow">Machine learning · Data science · Islamabad, Pakistan</div>
+  <h1>Alizea Bakhtawar Arif</h1>
+  <p class="lede">I build machine-learning systems, and then I measure whether they deserve to be trusted. <em>Baselines first, held-out data, and a clear record of where each model fails.</em></p>
+  <div class="meta">
+    <div>BSc Computer Science (Machine Learning &amp; AI), University of London (Goldsmiths)</div>
+    <div>Expected First-class, December 2026</div>
+    <div>Applying to the SM in Data Science, Fall 2027</div>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="research.html">Read my research →</a>
+    <a class="btn" href="projects.html">See all 18 projects</a>
+    <a class="btn" href="about.html">About me</a>
+  </div>
+</section>
+
+<div class="ledger">
+  <div><b class="num">19</b><span>models benchmarked in my final-year research project</span></div>
+  <div><b class="num">14</b><span>of them rejected on measured evidence</span></div>
+  <div><b class="num">5×</b><span>higher emotion F1 from audio than from text</span></div>
+  <div><b class="num">18</b><span>public projects on GitHub</span></div>
+</div>
+
+<section class="chapter" id="approach">
+  <div class="chapter-head"><span class="idx">01</span><h2>How I work with data</h2><p>Four habits that run through everything on this site.</p></div>
+  <div class="approach">
+    <div><h3>Start from a baseline</h3><p>Every comparison includes a simple or naive model, so an improvement is measured against something real rather than against zero.</p></div>
+    <div><h3>Test on data the model has not seen</h3><p>Stratified splits and fair, unseen-corpus test sets. A pretrained model is never scored on the data it was trained on.</p></div>
+    <div><h3>Let the numbers make design decisions</h3><p>In UrbanPulse, 14 of 19 candidate models were dropped because of measured results, including the language model I had planned to score with.</p></div>
+    <div><h3>Report where it breaks</h3><p>Per-class recall, worst-case accuracy and latency percentiles, not only the headline average. Weak results are reported with the strong ones.</p></div>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><span class="idx">02</span><h2>Featured research</h2><p>My final-year project, and the main piece of work on this site.</p></div>
+  <div class="feature">
+    <div class="prose">
+      <span class="tag">UrbanPulse · 2026</span>
+      <h3 style="font-size:1.5rem;font-weight:700">Can machine learning estimate how a place affects wellbeing?</h3>
+      <p>A phone app that listens to a place, looks at it and hears how a person sounds, then returns a wellbeing score with a confidence level and an explanation. Five models run fully on the device.</p>
+      <p>I benchmarked 19 models on four public datasets. The results changed the design: a language model proved unreliable as a scorer, so scoring became a fixed formula and the model only explains the result.</p>
+      <div class="cta" style="padding-top:6px"><a class="btn primary" href="research.html">Read the case study →</a><a class="btn" href="https://github.com/Alizea2/UrbanPulse_Final_Application_Version">Code ↗</a></div>
+    </div>
+    <div class="scroll"><svg class="pipe chart feat" viewBox="0 0 760 252" role="img" aria-label="UrbanPulse pipeline. Ambient audio goes to EfficientAT for sound events. A photo goes to OpenCLIP for the scene. A voice note goes to two wav2vec2 models for transcript and speech emotion. The four signals go into a deterministic fusion formula that produces the wellbeing score and confidence. Qwen2.5-3B only writes the one-sentence explanation.">
+      <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="arrhead"/></marker></defs>
+      <text class="k" x="10" y="16">INPUT</text><text class="k" x="150" y="16">MODEL</text><text class="k" x="340" y="16">SIGNAL</text><text class="k" x="500" y="16">FUSION</text><text class="k" x="640" y="16">OUTPUT</text>
+      <rect class="box" x="10" y="32" width="112" height="40" rx="5"/><text x="66" y="56" text-anchor="middle">Ambient audio</text>
+      <rect class="box" x="10" y="96" width="112" height="40" rx="5"/><text x="66" y="120" text-anchor="middle">Photo</text>
+      <rect class="box" x="10" y="160" width="112" height="72" rx="5"/><text x="66" y="200" text-anchor="middle">Voice note</text>
+      <rect class="box model" x="150" y="32" width="160" height="40" rx="5"/><text x="230" y="56" text-anchor="middle">EfficientAT</text>
+      <rect class="box model" x="150" y="96" width="160" height="40" rx="5"/><text x="230" y="120" text-anchor="middle">OpenCLIP ViT-B/32</text>
+      <rect class="box model" x="150" y="160" width="160" height="32" rx="5"/><text x="230" y="180" text-anchor="middle">wav2vec2 (speech to text)</text>
+      <rect class="box model" x="150" y="200" width="160" height="32" rx="5"/><text x="230" y="220" text-anchor="middle">wav2vec2 (emotion)</text>
+      <rect class="box" x="340" y="32" width="128" height="40" rx="5"/><text x="404" y="56" text-anchor="middle">Sound events</text>
+      <rect class="box" x="340" y="96" width="128" height="40" rx="5"/><text x="404" y="120" text-anchor="middle">Scene label</text>
+      <rect class="box" x="340" y="160" width="128" height="32" rx="5"/><text x="404" y="180" text-anchor="middle">Transcript</text>
+      <rect class="box" x="340" y="200" width="128" height="32" rx="5"/><text x="404" y="220" text-anchor="middle">Emotion</text>
+      <rect class="box fuse" x="498" y="84" width="114" height="64" rx="5"/><text class="onacc" x="555" y="111" text-anchor="middle">Deterministic</text><text class="onacc" x="555" y="128" text-anchor="middle">formula</text>
+      <rect class="box llm" x="498" y="182" width="114" height="50" rx="5"/><text x="555" y="203" text-anchor="middle">Qwen2.5-3B</text><text x="555" y="220" text-anchor="middle" class="k">EXPLAINS ONLY</text>
+      <rect class="box" x="640" y="84" width="112" height="64" rx="5"/><text x="696" y="111" text-anchor="middle">Score 0 to 1</text><text x="696" y="128" text-anchor="middle">+ confidence</text>
+      <rect class="box" x="640" y="182" width="112" height="50" rx="5"/><text x="696" y="211" text-anchor="middle">Explanation</text>
+      <path class="arr" d="M122 52 H148" marker-end="url(#ah)"/>
+      <path class="arr" d="M122 116 H148" marker-end="url(#ah)"/>
+      <path class="arr" d="M122 186 H136 V176 H148" marker-end="url(#ah)"/>
+      <path class="arr" d="M122 206 H136 V216 H148" marker-end="url(#ah)"/>
+      <path class="arr" d="M310 52 H338" marker-end="url(#ah)"/>
+      <path class="arr" d="M310 116 H338" marker-end="url(#ah)"/>
+      <path class="arr" d="M310 176 H338" marker-end="url(#ah)"/>
+      <path class="arr" d="M310 216 H338" marker-end="url(#ah)"/>
+      <path class="arr" d="M468 52 H482 V110 H496" marker-end="url(#ah)"/>
+      <path class="arr" d="M468 116 H496" marker-end="url(#ah)"/>
+      <path class="arr" d="M468 176 H482 V122 H496" marker-end="url(#ah)"/>
+      <path class="arr" d="M468 216 H482 V130 H496" marker-end="url(#ah)"/>
+      <path class="arr" d="M612 116 H638" marker-end="url(#ah)"/>
+      <path class="arr" d="M555 148 V180" marker-end="url(#ah)"/>
+      <path class="arr" d="M612 207 H638" marker-end="url(#ah)"/>
+    </svg></div>
+  </div>
+</section>
+
+
+<section class="chapter">
+  <div class="chapter-head"><span class="idx">03</span><h2>Featured venture</h2><p>A data system I designed and built for manufacturers, outside coursework.</p></div>
+  <div class="feature">
+    <div class="prose">
+      <span class="tag">StockTrail · launching December 2026</span>
+      <h3 style="font-size:1.5rem;font-weight:700">Tracing every unit from factory to customer</h3>
+      <p>Every manufactured unit gets its own QR identity, and every event in its life is recorded as structured, timestamped data: produced, dispatched, received, sold, claimed, repaired. The result is a complete, auditable dataset of a company's supply chain.</p>
+      <p>Web, iOS and Android, five kinds of users across many companies, and a subscription business behind it. The first customer, a large Pakistani appliance manufacturer and exporter, signed before launch.</p>
+      <div class="cta" style="padding-top:6px"><a class="btn primary" href="stocktrail.html">Read the case study →</a></div>
+    </div>
+    <ol class="lifecycle vertical">
+      <li><b>Produced</b><span>batch becomes stock</span></li>
+      <li><b>Dispatched</b><span>scannable slip</span></li>
+      <li><b>Received</b><span>missing or damaged reported</span></li>
+      <li class="key"><b>Sold</b><span>customer number starts warranty</span></li>
+      <li><b>Claimed and repaired</b><span>complaint assigned and solved</span></li>
+    </ol>
+  </div>
+</section>
+<section class="chapter">
+  <div class="chapter-head"><span class="idx">04</span><h2>Selected data projects</h2><p>Coursework with results that can be checked. Full write-ups and charts are on the Projects page.</p><a class="more" href="projects.html">All projects →</a></div>
+  <div class="cards four">
+    <a class="card" href="projects.html#fake-news"><div class="ctx">Natural Language Processing</div><h4>Fake News Detection</h4><p>Logistic regression beat an LSTM on 23,000 headlines, and the majority-class baseline shows how much that gain really is.</p><div class="hl">84.6% accuracy vs a 75% baseline</div><span class="go">Read the write-up →</span></a>
+    <a class="card" href="projects.html#speech"><div class="ctx">Intelligent Signal Processing</div><h4>Airport Speech Recognition</h4><p>Offline recognition in three languages, scored by word error rate against set targets.</p><div class="hl">WER 11.4% · 15.7% · 19.5%</div><span class="go">Read the write-up →</span></a>
+    <a class="card" href="projects.html#compression"><div class="ctx">Intelligent Signal Processing</div><h4>Lossless Audio Compression</h4><p>A codec from scratch that saved 29.5% on one file and made another 39 times larger, and why.</p><div class="hl">Byte-for-byte lossless on every file</div><span class="go">Read the write-up →</span></a>
+    <a class="card" href="projects.html#spotify"><div class="ctx">Databases and Advanced Data Techniques</div><h4>Spotify Database Explorer</h4><p>A normalised schema for 114,000 tracks and eight research questions answered in SQL.</p><div class="hl">CTEs · window functions · Z-scores</div><span class="go">Read the write-up →</span></a>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><span class="idx">05</span><h2>What I want to study next</h2><p>Each question starts where UrbanPulse stopped, and each needs statistical training I do not have yet.</p></div>
+
+  <div class="next">
+    <article>
+      <div class="from">UrbanPulse fuses its signals with a fixed formula, because the LLM could not be trusted to.</div>
+      <h3>Learned fusion with calibrated uncertainty</h3>
+      <p>Can a model learn to combine sound, vision and voice, notice when one source is unreliable, and report confidence that is actually calibrated? My 19-model benchmark is a ready baseline.</p>
+    </article>
+    <article>
+      <div class="from">Tested with 11 people in one session, not in the cities that motivated it.</div>
+      <h3>Field study design and inference</h3>
+      <p>How well does a predicted wellbeing score agree with what people report, place by place, in Pakistani cities? This needs sampling design, mixed-effects models and a validated soundscape scale such as ISO 12913.</p>
+    </article>
+    <article>
+      <div class="from">Several of my results rest on a few hundred test examples.</div>
+      <h3>Evaluation that holds up</h3>
+      <p>Confidence intervals, significance testing between models, and methods for evaluating LLM outputs, so that a 3.8-point gain on 420 images can be stated with the certainty it deserves and no more.</p>
+    </article>
+  </div>
+  <p class="thread">The thread through all of it: data science that measures how places affect people, tested in the places and with the people it is meant to serve.</p>
+
+</section>
+
+<section class="contact-band">
+  <div class="eyebrow" style="color:inherit;opacity:.7">Contact</div>
+  <h2>Get in touch</h2>
+  <p>I am applying to the SM in Data Science for Fall 2027. My CV, transcript and statement of purpose are part of my application.</p>
+  <div class="row"><span>alizeaarif04@gmail.com</span><a href="https://github.com/Alizea2?tab=repositories">github.com/Alizea2</a></div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>© 2026 Alizea Bakhtawar Arif · Islamabad, Pakistan</div>
+    <div><a href="https://github.com/Alizea2?tab=repositories">github.com/Alizea2</a> · <span>alizeaarif04@gmail.com</span></div>
+  </div>
+</footer>
+</body>
+</html>
