@@ -73,9 +73,16 @@
 
 
   <div class="shot-pair">
-    <figure class="shot-wide"><img src="img/st-dispatch.jpg" alt="Send for delivery screen: products scanned into a shipment to a distributor, a duplicate scan rejected, and a dispatch slip QR code; a distributor's phone shows the shipment in transit" loading="lazy" width="1070" height="988"><figcaption>Dispatch: each unit is scanned into a shipment, a unit already with that distributor is rejected, and the shipment counts as delivered only when the distributor scans the slip on arrival.</figcaption></figure>
-    <figure class="shot-wide"><img src="img/st-sale.jpg" alt="Distributor phone scanning a unit's QR code to mark it sold, starting the warranty and adding an incentive" loading="lazy" width="1280" height="1080"><figcaption>Sale: one scan at the distributor marks the unit sold, starts its warranty from that date and records the incentive. Demo company data.</figcaption></figure>
+    <figure class="shot-wide"><img src="img/st-stickers.jpg" alt="Generate QR screen showing 60 unit stickers ready to print, each with its own code, product, model and manufacturing date" loading="lazy" width="1400" height="758"><figcaption>Production: each batch becomes a sheet of unique QR stickers, one per unit, and the units enter inventory.</figcaption></figure>
+    <figure class="shot-wide"><img src="img/st-dispatch.jpg" alt="Send for delivery screen: an employee chooses the distributor, scans four units and confirms the dispatch" loading="lazy" width="1400" height="758"><figcaption>Dispatch: an employee picks the distributor and scans every unit going to them. Confirming creates a dispatch with its own QR code.</figcaption></figure>
   </div>
+  <ul class="shots four" aria-label="StockTrail mobile screens">
+    <li><img src="img/st-shipments.jpg" alt="Distributor app: Shipments screen to scan the dispatch slip when a shipment arrives, with one shipment of 34 units in transit" loading="lazy" width="585" height="1120"><b>Receive</b><span>the distributor scans the dispatch slip on arrival</span></li>
+    <li><img src="img/st-sell.jpg" alt="Distributor app: Scan a sale screen showing a scanned water pump, its 12-month warranty starting today and the customer's phone number" loading="lazy" width="585" height="1120"><b>Sell</b><span>one scan marks the unit sold and starts the warranty</span></li>
+    <li><img src="img/st-complaint.jpg" alt="Complaint agent app: an assigned in-warranty complaint about a water pump that will not start, with a Mark as solved button" loading="lazy" width="585" height="1120"><b>Repair</b><span>a field agent works an assigned complaint</span></li>
+    <li><img src="img/st-genuine.jpg" alt="Screen shown when a customer scans a sticker: Genuine product, made by the manufacturer, with code, product, model and warranty" loading="lazy" width="585" height="1120"><b>Verify</b><span>a customer's scan confirms the product is genuine</span></li>
+  </ul>
+  <p class="code">Screens from the working app, using a demo company and demo data.</p>
   <div class="finding">
     <div class="prose">
       <span class="tag">Unit-level identity</span>
@@ -117,6 +124,10 @@
       <tr><td>Is there a quality problem?</td><td>Complaint rates by model, batch and age, and time to resolution</td></tr>
     </tbody>
   </table>
+  <figure class="shot-wide">
+    <img src="img/st-dashboard.jpg" alt="Owner dashboard: units made 150, in stock 86, in transit 30, with distributors 25, sold 9; a chart of units made and sold by month; a donut of where every unit is now; and units sold by province" loading="lazy" width="1600" height="1556">
+    <figcaption>The owner dashboard in the working app, with demo data. Because every unit is in exactly one state, the counts reconcile: 86 in stock + 30 in transit + 25 with distributors + 9 sold = 150 made.</figcaption>
+  </figure>
   <div class="two">
     <div class="limits">
       <div class="eyebrow">Data integrity built in</div>
