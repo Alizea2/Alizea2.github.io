@@ -1,6 +1,6 @@
 # Alizea Arif portfolio website
 
-A static website: five pages (`index.html`, `research.html`, `projects.html`, `stocktrail.html`, `about.html`) and one stylesheet (`styles.css`). No build step.
+A static website: five pages (`index.html`, `research.html`, `projects.html`, `stocktrace.html`, `about.html`) and one stylesheet (`styles.css`). No build step.
 
 ## Put it online with GitHub Pages (free)
 
